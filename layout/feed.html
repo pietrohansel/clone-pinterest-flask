@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feed Principal - Pinterest</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Bootstrap Icons -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-md bg-white border-bottom sticky-top py-2 px-3">
+    <div class="container-fluid gap-2">
+      <!-- Logo -->
+      <a class="navbar-brand d-flex align-items-center text-danger m-0" href="feed.html" title="Início">
+        <i class="bi bi-pinterest text-danger fs-2"></i>
+      </a>
+
+      <!-- Botões Principais -->
+      <div class="d-none d-sm-flex align-items-center gap-1">
+        <a href="feed.html" class="nav-link active-pill">Página Inicial</a>
+        <button type="button" class="nav-link inactive-pill border-0 bg-transparent" data-bs-toggle="modal" data-bs-target="#modalCriarPin">
+          Criar
+        </button>
+      </div>
+
+      <!-- Barra de Pesquisa -->
+      <div class="flex-grow-1 mx-2">
+        <div class="pinterest-search-wrapper">
+          <i class="bi bi-search pinterest-search-icon"></i>
+          <input 
+            class="pinterest-search-input" 
+            type="search" 
+            placeholder="Pesquisar fotos, ideias, inspirações..." 
+            aria-label="Pesquisar"
+          >
+        </div>
+      </div>
+
+      <!-- Ações do Perfil -->
+      <div class="d-flex align-items-center gap-1">
+        <button class="btn-icon-round d-none d-md-inline-flex" title="Notificações">
+          <i class="bi bi-bell-fill text-secondary"></i>
+        </button>
+
+        <button class="btn-icon-round d-none d-md-inline-flex" title="Mensagens">
+          <i class="bi bi-chat-dots-fill text-secondary"></i>
+        </button>
+
+        <div class="dropdown">
+          <a href="#" class="d-flex align-items-center text-decoration-none" id="userMenu" data-bs-toggle="dropdown" aria-expanded="false">
+            <div class="rounded-circle bg-light border d-flex align-items-center justify-content-center fw-bold text-dark" style="width: 38px; height: 38px;">
+              <i class="bi bi-person-fill fs-5"></i>
+            </div>
+          </a>
+          <ul class="dropdown-menu dropdown-menu-end shadow-sm border-0 rounded-4 p-2 mt-2" aria-labelledby="userMenu">
+            <li class="px-3 py-2 border-bottom mb-2">
+              <span class="d-block fw-bold text-dark">Pietro</span>
+              <small class="text-muted">pietro@exemplo.com</small>
+            </li>
+            <li><a class="dropdown-item rounded-3 py-2" href="perfil.html"><i class="bi bi-person me-2"></i> Ver Perfil</a></li>
+            <li><button class="dropdown-item rounded-3 py-2" data-bs-toggle="modal" data-bs-target="#modalCriarPin"><i class="bi bi-plus-circle me-2"></i> Adicionar Foto</button></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item rounded-3 py-2 text-danger" href="homepage.html"><i class="bi bi-box-arrow-right me-2"></i> Sair</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Feed Masonry (Estilo Pinterest com colunas e alturas dinâmicas) -->
+  <main class="container-fluid px-3 py-3">
+    <div class="pin-masonry-container">
+
+      <!-- Pin 1 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1579783900882-c0d3dad7b119?w=600&auto=format&fit=crop" alt="Arte Moderna">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Pintura e Arte Contemporânea</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop" alt="Ana">
+            <span>Ana Silva</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 2 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1506744038136-46273834b3fb?w=600&auto=format&fit=crop" alt="Paisagem Montanha">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Paz e Natureza nas Montanhas</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=60&auto=format&fit=crop" alt="Lucas">
+            <span>Lucas Mendes</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 3 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1513519245088-0e12902e5a38?w=600&auto=format&fit=crop" alt="Decoração e Design">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Ideias de Decoração Minimalista</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=60&auto=format&fit=crop" alt="Beatriz">
+            <span>Beatriz Costa</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 4 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600&auto=format&fit=crop" alt="Arquitetura de Interiores">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Sala de Estar Confortável e Verde</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1500648767791-00dcc994a43e?w=60&auto=format&fit=crop" alt="Gabriel">
+            <span>Gabriel Souza</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 5 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=600&auto=format&fit=crop" alt="Fotografia de Cachorro">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Momentos fofos com pets</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=60&auto=format&fit=crop" alt="Carla">
+            <span>Carla Lima</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 6 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=600&auto=format&fit=crop" alt="Gastronomia">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Receitas Rápidas e Deliciosas</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?w=60&auto=format&fit=crop" alt="Chef Daniel">
+            <span>Chef Daniel</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 7 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1531403009284-440f080d1e12?w=600&auto=format&fit=crop" alt="Design UI/UX">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Inspiração de Telas e Interfaces</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1522075469751-3a6694fb2f61?w=60&auto=format&fit=crop" alt="Pedro">
+            <span>Pedro Ramos</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Pin 8 -->
+      <div class="pin-card">
+        <div class="pin-img-wrapper">
+          <img src="https://images.unsplash.com/photo-1515886657613-9f3515b0c78f?w=600&auto=format&fit=crop" alt="Moda e Estilo">
+          <div class="pin-overlay">
+            <button class="pin-save-btn">Salvar</button>
+            <div class="pin-bottom-actions">
+              <button class="pin-icon-btn" title="Compartilhar"><i class="bi bi-upload"></i></button>
+              <button class="pin-icon-btn" title="Opções"><i class="bi bi-three-dots"></i></button>
+            </div>
+          </div>
+        </div>
+        <div class="pin-info">
+          <a href="#" class="pin-title">Tendências de Moda Primavera/Verão</a>
+          <a href="perfil.html" class="pin-author">
+            <img src="https://images.unsplash.com/photo-1517841905240-472988babdf9?w=60&auto=format&fit=crop" alt="Juliana">
+            <span>Juliana Prado</span>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- Modal para Criar Pin -->
+  <div class="modal fade" id="modalCriarPin" tabindex="-1" aria-labelledby="modalCriarPinLabel" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered modal-lg">
+      <div class="modal-content rounded-4 border-0 shadow">
+        <div class="modal-header border-0 pb-0">
+          <h5 class="modal-title fw-bold" id="modalCriarPinLabel">Criar Pin</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body p-4">
+          <form method="POST" enctype="multipart/form-data">
+            <div class="row g-4">
+              <div class="col-md-5">
+                <div class="border border-2 border-dashed rounded-4 p-4 text-center bg-light h-100 d-flex flex-column justify-content-center align-items-center" style="min-height: 280px;">
+                  <i class="bi bi-arrow-up-circle fs-1 text-secondary mb-2"></i>
+                  <p class="fw-semibold mb-1">Escolha um arquivo</p>
+                  <small class="text-muted mb-3">Arraste e solte ou clique para enviar</small>
+                  <input type="file" class="form-control" name="foto" accept="image/*" required>
+                </div>
+              </div>
+              <div class="col-md-7 d-flex flex-column justify-content-between">
+                <div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">Título</label>
+                    <input type="text" class="form-control rounded-3" placeholder="Adicione um título">
+                  </div>
+                  <div class="mb-3">
+                    <label class="form-label fw-bold">Descrição</label>
+                    <textarea class="form-control rounded-3" rows="4" placeholder="Fale sobre sua foto"></textarea>
+                  </div>
+                </div>
+                <div class="text-end pt-3 border-top">
+                  <button type="button" class="btn btn-pinterest-gray me-2" data-bs-dismiss="modal">Cancelar</button>
+                  <button type="submit" class="btn btn-pinterest-red">Publicar</button>
+                </div>
+              </div>
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html>

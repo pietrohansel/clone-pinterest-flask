@@ -1,0 +1,327 @@
+/* Pinterest Clone - Custom Styles */
+
+:root {
+  --pinterest-red: #e60023;
+  --pinterest-red-hover: #b6001a;
+  --pinterest-gray-light: #e9e9e9;
+  --pinterest-gray-hover: #dcdcdc;
+  --pinterest-dark: #111111;
+  --pinterest-text-muted: #5f5f5f;
+}
+
+body {
+  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Oxygen-Sans, Ubuntu, Cantarell, "Fira Sans", "Droid Sans", "Helvetica Neue", Helvetica, "ヒラギノ角ゴ Pro W3", "Hiragino Kaku Gothic Pro", メイリオ, Meiryo, "ＭＳ Ｐゴシック", Arial, sans-serif;
+  color: var(--pinterest-dark);
+  background-color: #ffffff;
+}
+
+/* Pinterest Buttons */
+.btn-pinterest-red {
+  background-color: var(--pinterest-red);
+  color: #ffffff;
+  border: none;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.btn-pinterest-red:hover,
+.btn-pinterest-red:focus {
+  background-color: var(--pinterest-red-hover);
+  color: #ffffff;
+}
+
+.btn-pinterest-gray {
+  background-color: var(--pinterest-gray-light);
+  color: var(--pinterest-dark);
+  border: none;
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.5rem 1.25rem;
+  transition: background-color 0.2s ease;
+}
+
+.btn-pinterest-gray:hover,
+.btn-pinterest-gray:focus {
+  background-color: var(--pinterest-gray-hover);
+  color: var(--pinterest-dark);
+}
+
+.btn-icon-round {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background-color: transparent;
+  color: var(--pinterest-dark);
+  border: none;
+  transition: background-color 0.2s ease;
+  font-size: 1.25rem;
+}
+
+.btn-icon-round:hover {
+  background-color: var(--pinterest-gray-light);
+  color: var(--pinterest-dark);
+}
+
+/* Search bar */
+.pinterest-search-wrapper {
+  position: relative;
+  width: 100%;
+}
+
+.pinterest-search-icon {
+  position: absolute;
+  left: 16px;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--pinterest-text-muted);
+  font-size: 1rem;
+  pointer-events: none;
+}
+
+.pinterest-search-input {
+  width: 100%;
+  background-color: var(--pinterest-gray-light);
+  border: none;
+  border-radius: 9999px;
+  padding: 0.65rem 1rem 0.65rem 2.75rem;
+  font-size: 0.95rem;
+  outline: none;
+  transition: background-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.pinterest-search-input:focus {
+  background-color: #ffffff;
+  box-shadow: 0 0 0 4px rgba(0, 132, 255, 0.2);
+}
+
+/* Navbar active indicator */
+.nav-link.active-pill {
+  background-color: var(--pinterest-dark);
+  color: #ffffff !important;
+  border-radius: 9999px;
+  font-weight: 600;
+  padding: 0.55rem 1.2rem;
+}
+
+.nav-link.inactive-pill {
+  color: var(--pinterest-dark);
+  font-weight: 600;
+  border-radius: 9999px;
+  padding: 0.55rem 1.2rem;
+  transition: background-color 0.2s ease;
+}
+
+.nav-link.inactive-pill:hover {
+  background-color: var(--pinterest-gray-light);
+}
+
+/* Masonry Grid */
+.pin-masonry-container {
+  column-count: 5;
+  column-gap: 16px;
+  padding: 16px;
+}
+
+@media (max-width: 1400px) {
+  .pin-masonry-container {
+    column-count: 4;
+  }
+}
+
+@media (max-width: 992px) {
+  .pin-masonry-container {
+    column-count: 3;
+    column-gap: 12px;
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .pin-masonry-container {
+    column-count: 2;
+    column-gap: 10px;
+    padding: 8px;
+  }
+}
+
+@media (max-width: 480px) {
+  .pin-masonry-container {
+    column-count: 1;
+    column-gap: 8px;
+  }
+}
+
+/* Pin Card */
+.pin-card {
+  break-inside: avoid;
+  margin-bottom: 20px;
+  display: inline-block;
+  width: 100%;
+}
+
+.pin-img-wrapper {
+  position: relative;
+  overflow: hidden;
+  border-radius: 16px;
+  cursor: zoom-in;
+  background-color: #f7f7f7;
+}
+
+.pin-img-wrapper img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 16px;
+  transition: filter 0.2s ease;
+}
+
+.pin-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.25);
+  border-radius: 16px;
+  opacity: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 14px;
+  transition: opacity 0.2s ease;
+}
+
+.pin-img-wrapper:hover .pin-overlay {
+  opacity: 1;
+}
+
+.pin-img-wrapper:hover img {
+  filter: brightness(0.92);
+}
+
+.pin-save-btn {
+  background-color: var(--pinterest-red);
+  color: #ffffff;
+  border-radius: 9999px;
+  font-weight: 700;
+  padding: 8px 18px;
+  font-size: 0.95rem;
+  border: none;
+  align-self: flex-end;
+  box-shadow: 0 2px 6px rgba(0,0,0,0.25);
+}
+
+.pin-save-btn:hover {
+  background-color: var(--pinterest-red-hover);
+  color: #fff;
+}
+
+.pin-bottom-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+}
+
+.pin-icon-btn {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background-color: rgba(255, 255, 255, 0.9);
+  color: #111;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  font-size: 0.9rem;
+  transition: background-color 0.2s ease;
+}
+
+.pin-icon-btn:hover {
+  background-color: #ffffff;
+}
+
+.pin-info {
+  margin-top: 8px;
+  padding: 0 4px;
+}
+
+.pin-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  line-height: 1.25;
+  margin-bottom: 4px;
+  color: var(--pinterest-dark);
+  text-decoration: none;
+  display: block;
+}
+
+.pin-author {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  text-decoration: none;
+  color: var(--pinterest-dark);
+  font-size: 0.82rem;
+}
+
+.pin-author img {
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+/* User Profile Header */
+.profile-avatar-lg {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+}
+
+.profile-avatar-placeholder {
+  width: 120px;
+  height: 120px;
+  border-radius: 50%;
+  background-color: var(--pinterest-gray-light);
+  color: var(--pinterest-dark);
+  font-size: 3rem;
+  font-weight: bold;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto;
+}
+
+/* Auth Cards */
+.auth-card {
+  max-width: 480px;
+  margin: 40px auto;
+  padding: 32px 28px;
+  border-radius: 32px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.08);
+  border: none;
+  background-color: #ffffff;
+}
+
+.pinterest-logo-icon {
+  color: var(--pinterest-red);
+  font-size: 2.75rem;
+  line-height: 1;
+}
+
+.auth-input {
+  border-radius: 16px;
+  border: 2px solid #e2e2e2;
+  padding: 12px 16px;
+  font-size: 0.95rem;
+}
+
+.auth-input:focus {
+  border-color: #0084ff;
+  box-shadow: none;
+}
