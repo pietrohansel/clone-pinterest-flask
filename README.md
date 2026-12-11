@@ -105,7 +105,3 @@ instance/               # banco e chave local (não versionados)
 - Logout via `POST`
 - Mensagens de login genéricas e tempo de resposta constante
 
-## Aviso
-
-Este projeto é um estudo. Antes de publicar em produção, use HTTPS, um servidor WSGI
-(gunicorn/waitress), rate limiting distribuído (Redis) e confirmação de e-mail no cadastro.
