@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block titulo %}{{ codigo }} - {{ titulo }}{% endblock %}
+
+{% block conteudo %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6 text-center">
+      <h1 class="display-4 fw-bold text-danger">{{ codigo }}</h1>
+      <h2 class="h4 fw-bold mb-3">{{ titulo }}</h2>
+      <p class="text-muted mb-4">{{ mensagem }}</p>
+      <a href="{{ url_for('homepage') }}" class="btn btn-pinterest-red">Voltar para o início</a>
+    </div>
+  </div>
+</div>
+{% endblock %}

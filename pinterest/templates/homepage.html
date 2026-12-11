@@ -1,0 +1,77 @@
+{% extends "base.html" %}
+
+{% block titulo %}Login - Fake Pinterest{% endblock %}
+
+{% block navbar %}{% endblock %}
+
+{% block body_class %}bg-light{% endblock %}
+
+{% block conteudo %}
+<div class="container py-5">
+  <div class="row justify-content-center">
+    <div class="col-12 col-sm-10 col-md-8 col-lg-5">
+      
+      <div class="card auth-card text-center shadow-sm">
+        
+        <!-- Logo Pinterest -->
+        <div class="mb-3">
+          <i class="bi bi-pinterest pinterest-logo-icon"></i>
+        </div>
+
+        <h1 class="h3 fw-bold mb-2">Te damos as boas-vindas ao Fake Pinterest</h1>
+        <p class="text-muted mb-4">Encontre novas ideias para experimentar</p>
+
+        <!-- Formulário de Login -->
+        <form method="POST" action="{{ url_for('homepage') }}" class="text-start">
+          {{ form.csrf_token }}
+          
+          <!-- E-mail -->
+          <div class="mb-3">
+            <label for="email" class="form-label fw-semibold small text-secondary">E-mail</label>
+            {{ form.email(class="form-control auth-input " ~ ("is-invalid" if form.email.errors else ""), id="email", placeholder="exemplo@email.com") }}
+            {% if form.email.errors %}
+              <div class="invalid-feedback d-block">
+                {% for erro in form.email.errors %}
+                  <span>{{ erro }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Senha -->
+          <div class="mb-3">
+            <div class="d-flex justify-content-between align-items-center">
+              <label for="senha" class="form-label fw-semibold small text-secondary">Senha</label>
+              <a href="#" class="small text-decoration-none text-muted">Esqueceu a senha?</a>
+            </div>
+            {{ form.senha(class="form-control auth-input " ~ ("is-invalid" if form.senha.errors else ""), id="senha", placeholder="Digite sua senha") }}
+            {% if form.senha.errors %}
+              <div class="invalid-feedback d-block">
+                {% for erro in form.senha.errors %}
+                  <span>{{ erro }}</span>
+                {% endfor %}
+              </div>
+            {% endif %}
+          </div>
+
+          <!-- Botão Entrar -->
+          <div class="d-grid mt-4">
+            {{ form.botao(class="btn btn-pinterest-red py-2 fw-bold") }}
+          </div>
+
+        </form>
+
+        <!-- Link para Criar Conta -->
+        <div class="mt-4 pt-3 border-top">
+          <p class="small text-muted mb-0">
+            Ainda não está no Pinterest? 
+            <a href="{{ url_for('criarconta') }}" class="fw-bold text-dark text-decoration-none">Criar conta</a>
+          </p>
+        </div>
+
+      </div>
+
+    </div>
+  </div>
+</div>
+{% endblock %}
